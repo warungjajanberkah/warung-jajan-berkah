@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warung Jajan Berkah — Pusat Cemilan, Keripik & Kue Kering Tapango</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- TOP PROMO BAR -->
+  <div class="top-announcement no-print">
+    <span>🍪 <b>PROMO BERKAH:</b> Beli <b>3 bungkus/toples atau lebih</b> otomatis dapat <b>DISKON 10%</b> + Bonus Tester Cemilan!</span>
+  </div>
+  <!-- HEADER / NAVIGATION BAR -->
+  <header class="site-header no-print">
+    <div class="container header-wrap">
+      <!-- Brand -->
+      <div class="brand-group" onclick="switchPage('home')">
+        <div class="brand-logo">
+          <svg width="26" height="26" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="34" y="20" width="52" height="12" rx="6" fill="#F59E0B"/>
+            <rect x="28" y="34" width="64" height="66" rx="16" fill="#FFFBEB" stroke="#F59E0B" stroke-width="5"/>
+            <circle cx="48" cy="60" r="8" fill="#D97706"/>
+            <circle cx="70" cy="56" r="7" fill="#F59E0B"/>
+            <circle cx="58" cy="76" r="9" fill="#B45309"/>
+            <path d="M76 22C84 14 96 16 96 24C88 28 80 26 76 22Z" fill="#22C55E"/>
+          </svg>
+        </div>
+        <div class="brand-text-wrap">
+          <h1 class="brand-title">WARUNG <span class="text-accent">JAJAN BERKAH</span></h1>
+          <p class="brand-subtitle">Cemilan &amp; Kue Kering Tapango</p>
+        </div>
+      </div>
+      <!-- Desktop Navigation Links -->
+      <nav class="nav-links" id="main-nav">
+        <button type="button" onclick="switchPage('home')" id="nav-home" class="nav-link active">Beranda</button>
+        <button type="button" onclick="switchPage('profile')" id="nav-profile" class="nav-link">Tentang Kami</button>
+        <button type="button" onclick="switchPage('shop')" id="nav-shop" class="nav-link">Katalog Jajanan</button>
+        <button type="button" onclick="switchPage('order')" id="nav-order" class="nav-link">Cara Pesan</button>
+        <button type="button" onclick="switchPage('pay')" id="nav-pay" class="nav-link">Pembayaran</button>
+        <button type="button" onclick="switchPage('contact')" id="nav-contact" class="nav-link">Lokasi &amp; Kontak</button>
+      </nav>
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <div id="auth-header-area">
+          <button type="button" onclick="openAuthModal('login')" class="btn-auth-header">
+            <span class="auth-btn-text">Masuk / Daftar</span>
+          </button>
+        </div>
+        <button type="button" onclick="toggleModal('history-modal', true)" class="btn-icon-outline" title="Status & Riwayat Pesanan">
+          <span>📦 Pesanan</span>
+          <span id="history-badge" class="pill-badge hidden">0</span>
+        </button>
+        <button type="button" onclick="goToCart()" class="btn-cart-header">
+          <span>🛒</span>
+          <span class="cart-label-text">Keranjang</span>
+          <span id="header-cart-badge" class="pill-badge badge-amber">0</span>
+        </button>
+        <button type="button" onclick="toggleMobileMenu()" class="btn-mobile-menu" aria-label="Menu">☰</button>
+      </div>
+    </div>
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobile-nav" class="mobile-nav hidden">
+      <div id="mobile-auth-box" class="mobile-auth-row">
+        <button type="button" onclick="openAuthModal('login'); toggleMobileMenu(false)" class="btn-mobile-auth">Masuk / Daftar Akun</button>
+      </div>
+      <button type="button" onclick="switchPage('home'); toggleMobileMenu(false)">🏠 Beranda</button>
+      <button type="button" onclick="switchPage('profile'); toggleMobileMenu(false)">🏪 Tentang Kami</button>
+      <button type="button" onclick="switchPage('shop'); toggleMobileMenu(false)">🍿 Katalog Jajanan (13)</button>
+      <button type="button" onclick="switchPage('order'); toggleMobileMenu(false)">📝 Cara Pesan</button>
+      <button type="button" onclick="switchPage('pay'); toggleMobileMenu(false)">💳 Info Pembayaran</button>
+      <button type="button" onclick="switchPage('contact'); toggleMobileMenu(false)">📍 Lokasi &amp; Kontak</button>
+      <button type="button" onclick="toggleModal('history-modal', true); toggleMobileMenu(false)">📦 Status &amp; Riwayat Pesanan</button>
+    </div>
+  </header>
+  <!-- ========================================= -->
+  <!-- HALAMAN 1: BERANDA                        -->
+  <!-- ========================================= -->
+  <main id="page-home" class="page-section no-print">
+    <div class="container">
+      <section class="hero-card">
+        <div class="hero-content">
+          <span class="hero-tag">✨ CEMILAN RUMAHAN TAPANGO • FRESH TIAP HARI</span>
+          <h2 class="hero-heading">Renyah, Gurih &amp; Manis Bikin Nagih di Setiap Gigitan!</h2>
+          <p class="hero-sub">Sedia aneka keripik pisang, keripik singkong, kacang telur, kacang kribo, stik bawang, hingga kue bimoli &amp; kue minyak khas rumahan. Bebas pilih kemasan <b>250g, 500g, atau 1 Kg</b>!</p>
+          <div class="hero-cta-group">
+            <button type="button" onclick="switchPage('shop')" class="btn-primary-lg">
+              Pilih Jajanan Sekarang <span>→</span>
+            </button>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <strong>250g – 1Kg</strong>
+              <span>Pilihan Kemasan</span>
+            </div>
+            <div class="metric-sep"></div>
+            <div>
+              <strong>100% Halal</strong>
+              <span>Tanpa Pengawet</span>
+            </div>
+            <div class="metric-sep"></div>
+            <div>
+              <strong>10% OFF</strong>
+              <span>Beli Min. 3 Item</span>
+            </div>
+          </div>
+        </div>
+        <!-- Visual Kanan: Emblem Logo Warung Jajan Berkah -->
+        <div class="hero-visual">
+          <div class="hero-brand-emblem">
+            <div class="emblem-ring">
+              <svg class="emblem-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="60" cy="60" r="54" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="6 4"/>
+                <circle cx="60" cy="60" r="46" fill="#2A1205" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+                <rect x="42" y="30" width="36" height="8" rx="4" fill="#F59E0B"/>
+                <rect x="37" y="40" width="46" height="46" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="3.5"/>
+                <circle cx="51" cy="57" r="5.5" fill="#D97706"/>
+                <circle cx="68" cy="54" r="5" fill="#F59E0B"/>
+                <circle cx="59" cy="70" r="6.5" fill="#B45309"/>
+                <path d="M72 31C78 24 88 26 88 32C82 35 75 34 72 31Z" fill="#22C55E"/>
+              </svg>
+            </div>
+            <div class="emblem-text">
+              <h3>WARUNG <span>JAJAN BERKAH</span></h3>
+              <p>Kec. Tapango, Polewali Mandar</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon">⚖️</div>
+          <div>
+            <h4>Takaran Pas 250g - 1Kg</h4>
+            <p>Bisa beli porsi ngemil santai (250g) hingga stok toples keluarga (1 Kg).</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🔥</div>
+          <div>
+            <h4>Digoreng &amp; Dipanggang Fresh</h4>
+            <p>Minyak bersih berkualitas, tekstur renyah tidak tengik &amp; higienis.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🛵</div>
+          <div>
+            <h4>Ongkir Sesuai Jarak</h4>
+            <p>Tarif transparan mulai dari area Tapango, Wonomulyo, Polman, hingga luar kota.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">📦</div>
+          <div>
+            <h4>Packing Kardus &amp; Bubble Wrap</h4>
+            <p>Opsi lapisan pengaman ekstra agar keripik dan kue kering tidak remuk.</p>
+          </div>
+        </div>
+      </section>
+      <section class="home-block">
+        <div class="block-header">
+          <div>
+            <span class="eyebrow">KATEGORI JAJANAN</span>
+            <h3>Mau Ngemil Apa Hari Ini?</h3>
+          </div>
+          <button type="button" onclick="switchPage('shop')" class="link-arrow">Lihat Semua →</button>
+        </div>
+        <div class="category-showcase">
+          <div class="cat-card" onclick="switchPage('shop', 'keripik')">
+            <div class="cat-emoji">🍌</div>
+            <div class="cat-card-info">
+              <h4>Aneka Keripik Renyah</h4>
+              <p>Keripik pisang manis/asin, keripik singkong balado, keripik sukun</p>
+              <span class="cat-cta">Eksplor 4 Produk →</span>
+            </div>
+          </div>
+          <div class="cat-card" onclick="switchPage('shop', 'kacang')">
+            <div class="cat-emoji">🥜</div>
+            <div class="cat-card-info">
+              <h4>Kacang &amp; Stik Gurih</h4>
+              <p>Kacang telur, kacang kribo, stik bawang, kacang bawang &amp; basreng</p>
+              <span class="cat-cta">Eksplor 5 Produk →</span>
+            </div>
+          </div>
+          <div class="cat-card" onclick="switchPage('shop', 'kue')">
+            <div class="cat-emoji">🍪</div>
+            <div class="cat-card-info">
+              <h4>Kue Kering &amp; Minyak</h4>
+              <p>Kue bimoli, kue minyak khas rumahan, nastar nanas &amp; kue semprit susu</p>
+              <span class="cat-cta">Eksplor 4 Produk →</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="home-block">
+        <div class="block-header">
+          <div>
+            <span class="eyebrow">PALING LARIS DI TAPANGO</span>
+            <h3>Jajanan Favorit Pelanggan</h3>
+          </div>
+          <button type="button" onclick="switchPage('shop')" class="link-arrow">Buka Katalog →</button>
+        </div>
+        <div id="featured-grid" class="products-grid"></div>
+      </section>
+      <section class="home-block">
+        <div class="block-header">
+          <div>
+            <span class="eyebrow">TESTIMONI PEMBELI</span>
+            <h3>Kata Pelanggan Warung Jajan Berkah</h3>
+          </div>
+        </div>
+        <div class="testi-grid">
+          <div class="testi-card">
+            <p class="testi-quote">"Kue bimoli sama kue minyaknya enak banget di mulut, nggak seret sama sekali. Pesan 1 Kg buat suguhan tamu di rumah langsung ludes!"</p>
+            <div class="testi-author">
+              <div class="avatar">NH</div>
+              <div>
+                <strong>Nurul Hikmah</strong>
+                <span>Pelanggan Kec. Tapango</span>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <p class="testi-quote">"Keripik pisang manis &amp; kacang kribonya renyah pol. Enak banget bisa pilih ukuran 250g buat teman nugas di kosan, beli 3 bungkus langsung diskon 10%."</p>
+            <div class="testi-author">
+              <div class="avatar">AF</div>
+              <div>
+                <strong>Ahmad Fauzan</strong>
+                <span>Mahasiswa Wonomulyo</span>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <p class="testi-quote">"Dikirim ke Polewali Kota pakai packing kardus + bubble wrap aman banget, stik bawangnya utuh nggak ada yang hancur. Bakal langganan terus!"</p>
+            <div class="testi-author">
+              <div class="avatar">RM</div>
+              <div>
+                <strong>Rahmawati</strong>
+                <span>Pelanggan Polewali Kota</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <!-- ========================================= -->
+  <!-- HALAMAN 2: TENTANG KAMI                   -->
+  <!-- ========================================= -->
+  <main id="page-profile" class="page-section hidden no-print">
+    <div class="container info-page-wrap">
+      <div class="info-card-page">
+        <div class="modal-header">
+          <div class="modal-icon-box">🏡</div>
+          <div>
+            <h3>Tentang Warung Jajan Berkah</h3>
+            <p>Profil UMKM Lokal • Dapur Cemilan Rumahan &amp; Kue Kering Tapango</p>
+          </div>
+        </div>
+        <div class="info-grid-2">
+          <!-- KOLOM 1: PROFIL & VISI MISI (RINGKAS) -->
+          <div class="box-note">
+            <h4>🏡 Profil &amp; Visi Misi</h4>
+            <p>
+              <strong>Warung Jajan Berkah</strong> adalah dapur UMKM rumahan di Kec. Tapango, Polewali Mandar yang memproduksi aneka keripik, kacang, dan kue kering <strong>100% halal &amp; tanpa pengawet</strong>.
+            </p>
+            <p style="margin-top:0.6rem;">
+              <strong>Visi &amp; Misi:</strong> Menghadirkan cemilan tradisional dan kekinian berkualitas dari bahan pilihan petani lokal Polman, diproduksi fresh setiap hari dengan kemasan fleksibel (250g – 1 Kg).
+            </p>
+          </div>
+          <!-- KOLOM 2: KOMITMEN & KEUNGGULAN -->
+          <div class="box-note">
+            <h4>✨ Komitmen &amp; Keunggulan</h4>
+            <ul style="padding-left:1.15rem; display:flex; flex-direction:column; gap:0.4rem; margin-top:0.35rem; color:var(--slate-700);">
+              <li><strong>Bahan Lokal Pilihan:</strong> Pisang kepok, singkong, dan kacang segar dari petani &amp; pasar lokal Polman.</li>
+              <li><strong>Diskon Beli 3 Item (10%):</strong> Campur minimal 3 bungkus/toples otomatis dapat potongan 10%.</li>
+              <li><strong>Zonasi Ongkir Adil:</strong> Tarif pengiriman disesuaikan jarak dari Kec. Tapango hingga luar kota.</li>
+              <li><strong>Garansi Anti-Remuk:</strong> Opsi tambahan kardus tebal &amp; bubble wrap agar jajanan tetap utuh.</li>
+            </ul>
+          </div>
+        </div>
+        <button type="button" onclick="switchPage('shop')" class="btn-modal-primary">Lihat Katalog Jajanan →</button>
+      </div>
+    </div>
+  </main>
+  <!-- ========================================= -->
+  <!-- HALAMAN 3: KATALOG PRODUK & KERANJANG     -->
+  <!-- ========================================= -->
+  <main id="page-shop" class="page-section hidden no-print">
+    <div class="container shop-layout">
+      <section id="catalog-section" class="catalog-col">
+        <div class="shop-toolbar">
+          <div class="toolbar-title">
+            <h2>Katalog Jajanan Berkah</h2>
+            <span class="badge-ready">✨ 13 Varian Fresh Stock</span>
+          </div>
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-input" placeholder="Cari keripik, kacang kribo, kue bimoli..." oninput="handleSearch(this.value)" class="search-input">
+          </div>
+        </div>
+        <div class="cat-tabs" id="category-tabs">
+          <button id="btn-cat-all" onclick="filterCategory('all', this)" class="cat-btn active">Semua (13)</button>
+          <button id="btn-cat-keripik" onclick="filterCategory('keripik', this)" class="cat-btn">🍌 Keripik (4)</button>
+          <button id="btn-cat-kacang" onclick="filterCategory('kacang', this)" class="cat-btn">🥜 Kacang &amp; Stik (5)</button>
+          <button id="btn-cat-kue" onclick="filterCategory('kue', this)" class="cat-btn">🍪 Kue Kering &amp; Minyak (4)</button>
+        </div>
+        <div id="product-grid" class="products-grid"></div>
+        <div id="empty-search" class="empty-box hidden">
+          <span style="font-size:2.5rem;">🍪</span>
+          <h4>Jajanan tidak ditemukan</h4>
+          <p>Coba kata kunci lain atau pilih kategori "Semua".</p>
+        </div>
+      </section>
+      <!-- PANEL KERANJANG BELANJA -->
+      <aside id="desktop-cart-panel" class="cart-col hidden">
+        <div class="cart-head">
+          <div>
+            <h2>🛒 Keranjang Jajanan</h2>
+            <span id="cart-count-label">0 item dipilih</span>
+          </div>
+          <button type="button" onclick="clearCart()" class="btn-clear-cart">Kosongkan</button>
+        </div>
+        <div id="promo-progress-box" class="promo-progress">
+          <p id="promo-progress-text">Tambah <b>3 item</b> untuk aktifkan <b>Diskon 10%</b>!</p>
+        </div>
+        <div id="cart-items-container" class="cart-body"></div>
+        <div class="cart-foot">
+          <div class="shipping-box">
+            <label for="shipping-select">🛵 Zona Pengiriman (Dari Kec. Tapango, Polman)</label>
+            <select id="shipping-select" onchange="renderCart()" class="select-field">
+              <option value="0">Ambil Langsung di Warung Tapango (Gratis)</option>
+              <option value="8000" selected>Zona 1: Kec. Tapango &amp; Wonomulyo (±0-15 km) (+Rp 8.000)</option>
+              <option value="15000">Zona 2: Polewali Kota, Matakali &amp; Campalagian (±15-30 km) (+Rp 15.000)</option>
+              <option value="25000">Zona 3: Luar Kab. Polman (Majene / Mamuju / Pinrang) (+Rp 25.000)</option>
+              <option value="38000">Zona 4: Ekspedisi Reguler Luar Provinsi / Nasional (+Rp 38.000)</option>
+            </select>
+          </div>
+          <label class="pack-label">
+            <div class="pack-info">
+              <span class="pack-title">📦 Extra Kardus &amp; Bubble Wrap</span>
+              <span class="pack-sub">Pengaman ekstra agar keripik &amp; kue tidak remuk (+Rp 2.000)</span>
+            </div>
+            <input type="checkbox" id="eco-pack-checkbox" onchange="toggleEcoPacking()" checked>
+          </label>
+          <div class="summary-lines">
+            <div class="sum-row">
+              <span>Subtotal Jajanan</span>
+              <strong id="summary-subtotal">Rp 0</strong>
+            </div>
+            <div class="sum-row sum-disc hidden" id="summary-discount-row">
+              <span>🎉 Diskon Promo (10%)</span>
+              <strong id="summary-discount">-Rp 0</strong>
+            </div>
+            <div class="sum-row">
+              <span>Ongkos Kirim (Sesuai Jarak)</span>
+              <strong id="summary-shipping">Rp 8.000</strong>
+            </div>
+            <div class="sum-row">
+              <span>Biaya Packing Aman</span>
+              <strong id="summary-packing">Rp 2.000</strong>
+            </div>
+            <div class="sum-row">
+              <span>Biaya Layanan</span>
+              <strong id="summary-tax">Rp 1.000</strong>
+            </div>
+            <div class="sum-grand">
+              <span>Total Pembayaran</span>
+              <span id="summary-grandtotal">Rp 0</span>
+            </div>
+          </div>
+          <button type="button" onclick="openPaymentModal()" id="checkout-btn" disabled class="btn-checkout">
+            Lanjut ke Pembayaran →
+          </button>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <!-- ========================================= -->
+  <!-- HALAMAN 4: CARA PESAN                     -->
+  <!-- ========================================= -->
+  <main id="page-order" class="page-section hidden no-print">
+    <div class="container info-page-wrap">
+      <div class="info-card-page">
+        <div class="modal-header">
+          <div class="modal-icon-box">📝</div>
+          <div>
+            <h3>Cara Pemesanan Online</h3>
+            <p>4 Langkah Mudah Belanja Cemilan di Warung Jajan Berkah</p>
+          </div>
+        </div>
+        <div class="info-grid-2">
+          <div class="box-note">
+            <h4>1️⃣ Pilih Produk &amp; Ukuran Berat</h4>
+            <p>Masuk ke menu <b>Katalog Jajanan</b>, lalu pilih ukuran kemasan yang diinginkan (<b>250g, 500g, atau 1 Kg</b>) langsung pada kartu produk dan klik tombol <b>+ Keranjang</b> (beli min. 3 item otomatis diskon 10%).</p>
+          </div>
+          <div class="box-note">
+            <h4>2️⃣ Atur Pengiriman &amp; Kemasan</h4>
+            <p>Pilih zona pengantaran dari Kec. Tapango (Ambil di Warung Tapango, Kurir Lokal Tapango/Wonomulyo, Polewali Kota, atau Ekspedisi) dan centang kemasan anti remuk bila diperlukan.</p>
+          </div>
+          <div class="box-note">
+            <h4>3️⃣ Isi Alamat &amp; Pilih Pembayaran</h4>
+            <p>Klik <b>Lanjut ke Pembayaran</b>, isi nama penerima serta alamat lengkap pengiriman, lalu pilih bayar via <b>QRIS, Transfer Bank BRI, atau COD (Bayar di Tempat)</b>.</p>
+          </div>
+          <div class="box-note">
+            <h4>4️⃣ Pantau Status di Menu Pesanan</h4>
+            <p>Setelah transaksi berhasil, struk digital otomatis muncul dan status pengemasan hingga pengantaran dapat dipantau langsung melalui tombol <b>📦 Pesanan</b> di bagian atas.</p>
+          </div>
+        </div>
+        <button type="button" onclick="switchPage('shop')" class="btn-modal-primary">Mulai Belanja Jajanan →</button>
+      </div>
+    </div>
+  </main>
+  <!-- ========================================= -->
+  <!-- HALAMAN 5: PEMBAYARAN                     -->
+  <!-- ========================================= -->
+  <main id="page-pay" class="page-section hidden no-print">
+    <div class="container info-page-wrap">
+      <div class="info-card-page">
+        <div class="modal-header">
+          <div class="modal-icon-box">💳</div>
+          <div>
+            <h3>Metode Pembayaran</h3>
+            <p>Praktis, Aman &amp; Transparan</p>
+          </div>
+        </div>
+        <div class="box-note">
+          <h4>📱 QRIS All Payment</h4>
+          <p>Scan satu kode QR resmi Warung Jajan Berkah untuk pembayaran instan lewat DANA, OVO, GoPay, ShopeePay, LinkAja, maupun Mobile Banking (BRI, BNI, Mandiri, BCA).</p>
+        </div>
+        <div class="box-note">
+          <h4>🏦 Transfer Bank (BRI / Mandiri)</h4>
+          <p>Transfer ke rekening resmi <b>Bank BRI (4921 0102 8834 530)</b> a.n. <b>Warung Jajan Berkah Tapango</b>. Tersedia tombol salin nomor rekening otomatis saat checkout.</p>
+        </div>
+        <div class="box-note">
+          <h4>💵 Cash / COD (Bayar di Tempat)</h4>
+          <p>Khusus pengiriman area Kecamatan Tapango, Wonomulyo, dan Polewali Kota, Anda dapat membayar tunai langsung ke kurir saat paket jajanan tiba atau langsung di kasir Warung Jajan Berkah Tapango.</p>
+        </div>
+        <button type="button" onclick="switchPage('shop')" class="btn-modal-primary">Lanjut Pilih Jajanan →</button>
+      </div>
+    </div>
+  </main>
+  <!-- ========================================= -->
+  <!-- HALAMAN 6: LOKASI & KONTAK                -->
+  <!-- ========================================= -->
+  <main id="page-contact" class="page-section hidden no-print">
+    <div class="container info-page-wrap">
+      <div class="info-card-page">
+        <div class="modal-header">
+          <div class="modal-icon-box">📍</div>
+          <div>
+            <h3>Lokasi Warung &amp; Layanan Pelanggan</h3>
+            <p>Pesan Harian, Partai Besar, Hajatan, maupun Reseller</p>
+          </div>
+        </div>
+        <div class="info-grid-2">
+          <div class="box-note">
+            <h4>🏪 Alamat Produksi &amp; Warung</h4>
+            <p><b>Warung Jajan Berkah Tapango</b><br>
+            Jl. Poros Tapango (Area Pasar / Titik Nol Ongkir), Kec. Tapango, Kab. Polewali Mandar, Sulawesi Barat 91352</p>
+            <p style="margin-top:0.5rem;"><b>Jam Operasional:</b><br>Senin – Minggu, Pukul 08.00 – 21.00 WITA</p>
+          </div>
+          <div class="box-note">
+            <h4>📞 Kontak &amp; Pemesanan Partai Besar</h4>
+            <p>Menerima pesanan snack box, isian toples lebaran, dan oleh-oleh khas Polewali Mandar:</p>
+            <p style="margin-top:0.45rem;">
+              <b>WhatsApp Admin:</b> 0831-1486-8934<br>
+              <b>Instagram:</b> @warungjajanberkah.tapango<br>
+              <b>Email:</b> order@warungjajanberkah.id
+            </p>
+          </div>
+        </div>
+        <a href="https://wa.me/6283114868934?text=Halo%20Warung%20Jajan%20Berkah%20Tapango,%20saya%20mau%20tanya%20stok%20cemilan%20dan%20kue%20keringnya" target="_blank" class="btn-wa-block">
+          💬 Chat WhatsApp Warung Jajan Berkah (0831-1486-8934)
+        </a>
+        <button type="button" onclick="switchPage('shop')" class="btn-modal-secondary">Kembali ke Katalog</button>
+      </div>
+    </div>
+  </main>
+  <!-- FLOATING CART BAR KHUSUS HP -->
+  <div id="mobile-floating-cart" class="mobile-floating-cart hidden no-print" onclick="goToCart()">
+    <div class="mfc-left">
+      <span class="mfc-badge" id="mfc-count">0 Item</span>
+      <div>
+        <span class="mfc-label">Total Belanja</span>
+        <strong id="mfc-total">Rp 0</strong>
+      </div>
+    </div>
+    <span class="mfc-cta">Lihat Keranjang →</span>
+  </div>
+  <!-- FOOTER -->
+  <footer class="site-footer no-print">
+    <div class="container footer-minimal">
+      <div class="footer-brand">
+        <strong>🍪 WARUNG JAJAN BERKAH</strong>
+        <span> • Kec. Tapango, Kab. Polewali Mandar, Sulawesi Barat</span>
+      </div>
+      <p class="footer-copy">© 2026 Warung Jajan Berkah Tapango. Fresh &amp; Halal Setiap Hari.</p>
+    </div>
+  </footer>
+  <!-- ========================================= -->
+  <!-- MODAL LOGIN & REGISTER                    -->
+  <!-- ========================================= -->
+  <div id="auth-modal" class="modal-overlay hidden no-print" onclick="if(event.target===this) toggleModal('auth-modal', false)">
+    <div class="modal-card" style="max-width:25rem;">
+      <button type="button" onclick="toggleModal('auth-modal', false)" class="modal-close">×</button>
+      <div class="modal-header">
+        <div class="modal-icon-box">🍪</div>
+        <div>
+          <h3 id="auth-modal-title">Masuk Akun Pelanggan</h3>
+          <p id="auth-modal-sub">Simpan alamat pengirimanmu untuk checkout lebih cepat</p>
+        </div>
+      </div>
+      <div class="auth-tabs">
+        <button type="button" id="tab-login" class="auth-tab active" onclick="switchAuthTab('login')">Masuk (Login)</button>
+        <button type="button" id="tab-register" class="auth-tab" onclick="switchAuthTab('register')">Daftar (Register)</button>
+      </div>
+      <form id="form-login" onsubmit="handleLogin(event)" class="auth-form">
+        <div class="form-group">
+          <label>Email atau Username</label>
+          <input type="text" id="login-identity" required placeholder="Contoh: pelanggan@email.com" class="input-field">
+        </div>
+        <div class="form-group">
+          <label>Kata Sandi</label>
+          <input type="password" id="login-password" required placeholder="Masukkan kata sandi" class="input-field">
+        </div>
+        <button type="submit" class="btn-modal-primary">Masuk Sekarang →</button>
+      </form>
+      <form id="form-register" onsubmit="handleRegister(event)" class="auth-form hidden">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="reg-name" required placeholder="Contoh: Siti Aminah" class="input-field">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="reg-email" required placeholder="nama@email.com" class="input-field">
+        </div>
+        <div class="form-group">
+          <label>No. WhatsApp</label>
+          <input type="tel" id="reg-phone" required placeholder="0831xxxxxxxx" class="input-field">
+        </div>
+        <div class="form-group">
+          <label>Buat Kata Sandi</label>
+          <input type="password" id="reg-password" required minlength="4" placeholder="Minimal 4 karakter" class="input-field">
+        </div>
+        <button type="submit" class="btn-modal-primary">Daftar Akun Baru ✓</button>
+      </form>
+      <div class="auth-divider"><span>atau</span></div>
+      <button type="button" onclick="toggleModal('auth-modal', false); switchPage('shop');" class="btn-modal-secondary">
+        Lanjut Tanpa Akun (Guest Checkout)
+      </button>
+    </div>
+  </div>
+  <!-- MODAL DETAIL PRODUK -->
+  <div id="product-detail-modal" class="modal-overlay hidden no-print" onclick="if(event.target===this) toggleModal('product-detail-modal', false)">
+    <div class="modal-card modal-lg">
+      <button type="button" onclick="toggleModal('product-detail-modal', false)" class="modal-close">×</button>
+      <div id="detail-modal-content" class="detail-grid"></div>
+    </div>
+  </div>
+  <!-- MODAL CHECKOUT & PEMBAYARAN -->
+  <div id="payment-modal" class="modal-overlay hidden no-print">
+    <div class="modal-card">
+      <div class="modal-header" style="justify-content:space-between;">
+        <div>
+          <h3>Checkout &amp; Pembayaran</h3>
+          <p id="checkout-mode-label">Guest Checkout — Tanpa perlu daftar akun</p>
+        </div>
+        <button type="button" onclick="toggleModal('payment-modal', false)" class="modal-close-inline">X</button>
+      </div>
+      <div class="guest-form">
+        <input type="text" id="buyer-name" placeholder="Nama Lengkap Penerima *" class="input-field">
+        <input type="text" id="buyer-address" placeholder="Alamat Lengkap (Desa/Kelurahan, Kecamatan, Patokan Rumah) *" class="input-field">
+      </div>
+      <div class="total-banner">
+        <span>TOTAL TAGIHAN</span>
+        <strong id="modal-grand-total">Rp 0</strong>
+      </div>
+      <div class="pay-grid">
+        <button type="button" onclick="selectPaymentMethod('qris')" id="pay-btn-qris" class="pay-method-btn active">📱 QRIS</button>
+        <button type="button" onclick="selectPaymentMethod('va')" id="pay-btn-va" class="pay-method-btn">🏦 Transfer BRI</button>
+        <button type="button" onclick="selectPaymentMethod('cash')" id="pay-btn-cash" class="pay-method-btn">💵 Cash / COD</button>
+      </div>
+      <div id="pay-view-qris" class="box-note" style="text-align:center;">
+        <div class="qr-frame">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm9-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm13-2h3v2h-3v-2zm-4 0h3v4h-3v-4zm4 4h3v4h-3v-4zm-4 2h3v2h-3v-2z"/></svg>
+        </div>
+        <p><b>Scan QRIS Warung Jajan Berkah</b><br><span style="font-size:11px; color:#64748b;">Mendukung DANA, OVO, GoPay, ShopeePay &amp; Mobile Banking</span></p>
+      </div>
+      <div id="pay-view-va" class="box-note hidden">
+        <div class="bank-card">
+          <span class="bank-label">BANK BRI (UNIT TAPANGO / POLMAN)</span>
+          <div class="bank-row">
+            <code>4921 0102 8834 530</code>
+            <button type="button" onclick="navigator.clipboard.writeText('492101028834530'); alert('Nomor Rekening BRI Berhasil Disalin!')" class="btn-copy">Salin</button>
+          </div>
+          <span class="bank-owner">a.n. Warung Jajan Berkah Tapango</span>
+        </div>
+      </div>
+      <div id="pay-view-cash" class="box-note hidden" style="text-align:center;">
+        <div style="font-size:1.75rem; margin-bottom:0.35rem;">🛵</div>
+        <h4>Cash on Delivery (Bayar di Tempat)</h4>
+        <p style="font-size:0.75rem; color:#475569;">Siapkan uang tunai sesuai total tagihan dan bayarkan langsung ke <b>kurir</b> saat paket tiba di alamat tujuan atau di <b>kasir Warung Jajan Berkah Tapango</b>.</p>
+      </div>
+      <div class="modal-actions-row">
+        <button type="button" onclick="toggleModal('payment-modal', false)" class="btn-modal-secondary" style="width:35%;">Batal</button>
+        <button type="button" id="btn-confirm-order" onclick="processFinalPayment()" class="btn-modal-primary" style="width:65%;">Konfirmasi &amp; Bayar ✓</button>
+      </div>
+    </div>
+  </div>
+  <!-- MODAL STRUK DIGITAL -->
+  <div id="receipt-modal" class="modal-overlay hidden print-wrapper">
+    <div class="modal-card print-card" style="max-width:25rem;">
+      <div class="no-print" style="text-align:center;">
+        <span style="font-size:2.25rem;">🎉</span>
+        <h3 id="receipt-heading-title" style="font-weight:800; font-size:1.1rem;">Pesanan Berhasil Dibuat!</h3>
+        <p id="receipt-heading-sub" style="font-size:0.75rem; color:#64748b;">Pantau status paketmu di menu <b>📦 Pesanan</b></p>
+      </div>
+      <div id="printable-receipt" class="receipt-box">
+        <div class="receipt-top">
+          <strong>WARUNG JAJAN BERKAH</strong>
+          <span>Kec. Tapango, Polewali Mandar</span>
+          <span id="receipt-id">ID: WJB-000000</span>
+          <span id="receipt-date">Tgl: -</span>
+          <span id="receipt-buyer">Pelanggan: Guest</span>
+        </div>
+        <div id="receipt-items-list" class="receipt-items"></div>
+        <div class="receipt-totals">
+          <div><span>Subtotal:</span><span id="receipt-subtotal">Rp 0</span></div>
+          <div id="receipt-discount-row" class="hidden" style="color:#b45309; font-weight:700;"><span>Diskon (10%):</span><span id="receipt-discount">-Rp 0</span></div>
+          <div><span>Ongkir (Zona Jarak):</span><span id="receipt-shipping">Rp 0</span></div>
+          <div><span>Packing Aman:</span><span id="receipt-packing">Rp 0</span></div>
+          <div><span>Biaya Layanan:</span><span id="receipt-tax">Rp 1.000</span></div>
+          <div class="receipt-grand"><span id="receipt-total-label">TOTAL TAGIHAN:</span><span id="receipt-total">Rp 0</span></div>
+          <div><span>Metode:</span><span id="receipt-method" style="text-transform:uppercase;">QRIS</span></div>
+          <div><span>Status Bayar:</span><span id="receipt-pay-status" style="font-weight:700;">LUNAS</span></div>
+        </div>
+        <div class="receipt-footer">*** Terima Kasih &amp; Selamat Menikmati ***</div>
+      </div>
+      <div class="modal-actions-row no-print">
+        <button type="button" onclick="window.print()" class="btn-modal-secondary">🖨️ Cetak Struk</button>
+        <button type="button" onclick="toggleModal('receipt-modal', false); toggleModal('history-modal', true);" class="btn-modal-primary">Lacak Status Paket →</button>
+      </div>
+    </div>
+  </div>
+  <!-- MODAL STATUS & RIWAYAT PESANAN -->
+  <div id="history-modal" class="modal-overlay hidden no-print" onclick="if(event.target===this) toggleModal('history-modal', false)">
+    <div class="modal-card" style="max-width:32rem;">
+      <div class="modal-header" style="justify-content:space-between;">
+        <div>
+          <h3>📦 Status &amp; Riwayat Pesanan</h3>
+          <p>Pantau progres pengiriman dari Dapur Kec. Tapango</p>
+        </div>
+        <button type="button" onclick="toggleModal('history-modal', false)" class="modal-close-inline">X</button>
+      </div>
+      <div id="history-list-container" class="history-list">
+        <p class="empty-history">Belum ada pesanan yang tercatat. Silakan pilih jajanan terlebih dahulu.</p>
+      </div>
+      <button type="button" onclick="toggleModal('history-modal', false)" class="btn-modal-secondary">Tutup</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
